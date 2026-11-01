@@ -16,7 +16,9 @@
       <h1>We're launching soon</h1>
       <section class="timer-container" aria-label="Countdown timer">
         <div class="timer-element">
-          <div class="card" id="days" role="timer" aria-label="Days remaining">
+          <div class="card" id="days" role="timer" aria-labelledby="days-value">
+            <span class="visually-hidden" id="days-value"></span>
+
             <div class="card-top" aria-hidden="true">
               <span class="number-top"></span>
             </div>
@@ -40,7 +42,9 @@
         </div>
 
         <div class="timer-element">
-          <div class="card" id="hours" role="timer" aria-label="Hours remaining">
+          <div class="card" id="hours" role="timer" aria-labelledby="hours-value">
+            <span class="visually-hidden" id="hours-value"></span>
+
             <div class="card-top" aria-hidden="true">
               <span class="number-top"></span>
             </div>
@@ -64,7 +68,9 @@
         </div>
 
         <div class="timer-element">
-          <div class="card" id="minutes" role="timer" aria-label="Minutes remaining">
+          <div class="card" id="minutes" role="timer" aria-labelledby="minutes-value">
+            <span class="visually-hidden" id="minutes-value"></span>
+
             <div class="card-top" aria-hidden="true">
               <span class="number-top"></span>
             </div>
@@ -88,7 +94,9 @@
         </div>
 
         <div class="timer-element">
-          <div class="card" id="seconds" role="timer" aria-label="Seconds remaining">
+          <div class="card" id="seconds" role="timer" aria-labelledby="seconds-value">
+            <span class="visually-hidden" id="seconds-value"></span>
+
             <div class="card-top" aria-hidden="true">
               <span class="number-top"></span>
             </div>
@@ -111,7 +119,7 @@
           <span class="text" aria-hidden="true">seconds</span>
         </div>
       </section>
-      <p class="sr-only" aria-live="polite" aria-atomic="true" id="timer-live-text"></p>
+      <p class="visually-hidden" aria-live="polite" aria-atomic="true" id="timer-live-text"></p>
     </div>
   </main>
   

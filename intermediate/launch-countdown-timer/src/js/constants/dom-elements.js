@@ -95,3 +95,8 @@ export const cardSecondDom = document.getElementById("seconds");
 export const cardMinuteDom = document.getElementById("minutes");
 export const cardHourDom = document.getElementById("hours");
 export const cardDayDom = document.getElementById("days");
+
+export const daysValueDom = document.getElementById("days-value");
+export const hoursValueDom = document.getElementById("hours-value");
+export const minutesValueDom = document.getElementById("minutes-value");
+export const secondsValueDom = document.getElementById("seconds-value");

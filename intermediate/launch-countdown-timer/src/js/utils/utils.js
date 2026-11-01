@@ -27,8 +27,11 @@ import {
   cardMinuteDom,
   cardHourDom,
   cardDayDom,
+  daysValueDom,
+  hoursValueDom,
+  minutesValueDom,
+  secondsValueDom,
 } from "../constants/dom-elements.js";
-let timerInterval = setInterval(updateClock, 1000);
 
 function pad(n) {
   return String(n).padStart(2, "0");
@@ -48,6 +51,8 @@ function getFormatDate() {
   return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
 }
 
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
 const deadline = new Date(getFormatDate()).getTime();
 let isInitialized = false;
 
@@ -58,8 +63,7 @@ export function updateClock() {
   if (t <= 0) {
     document.getElementById("timer-live-text").textContent =
       "Launch time reached";
-    clearInterval(timerInterval);
-    return;
+    return false;
   }
 
   const days = Math.floor(t / (1000 * 60 * 60 * 24));
@@ -81,9 +85,20 @@ export function updateClock() {
       staticCardMinutesBottomDom.textContent = pad(minutes);
     staticCardSecondsTopDom.textContent =
       staticCardSecondsBottomDom.textContent = pad(seconds);
+
+    daysValueDom.textContent = `${days} days`;
+    hoursValueDom.textContent = `${hours} hours`;
+    minutesValueDom.textContent = `${minutes} minutes`;
+    secondsValueDom.textContent = `${seconds} seconds`;
+
     isInitialized = true;
-    return;
+    return true;
   }
+
+  daysValueDom.textContent = `${days} days`;
+  hoursValueDom.textContent = `${hours} hours`;
+  minutesValueDom.textContent = `${minutes} minutes`;
+  secondsValueDom.textContent = `${seconds} seconds`;
 
   updateTimer({
     newValue: days,
@@ -128,6 +143,8 @@ export function updateClock() {
     flipCardBottom: flipCardSecondsBottomDom,
     card: cardSecondDom,
   });
+
+  return true;
 }
 
 function updateTimer({
@@ -144,6 +161,12 @@ function updateTimer({
 
   const next = String(newValue).padStart(2, "0");
   if (oldValueTop.textContent === next) return;
+
+  if (reduceMotion.matches) {
+    oldValueTop.textContent = next;
+    oldValueBottom.textContent = next;
+    return;
+  }
 
   if (card._flipTimeoutId) {
     clearTimeout(card._flipTimeoutId);

@@ -71,7 +71,7 @@ h1 {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
     height: var(--size-card-height);
-    width: var(--size-card-width);
+    width: 100%;
     position: relative;
 
     border-radius: var(--radius-card);
@@ -256,4 +256,15 @@ footer {
 .link-container img {
     height: var(--size-link);
     width: var(--size-link);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

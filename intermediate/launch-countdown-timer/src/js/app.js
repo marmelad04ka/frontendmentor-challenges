@@ -1,4 +1,7 @@
 import { updateClock } from "./utils/utils.js";
 
 updateClock();
-setInterval(updateClock, 1000);
+
+const timerId = setInterval(() => {
+  if (updateClock() === false) clearInterval(timerId);
+}, 1000);
