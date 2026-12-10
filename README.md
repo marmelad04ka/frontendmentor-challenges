@@ -157,4 +157,13 @@ View challenges [link](https://www.frontendmentor.io/challenges/launch-countdown
 View code [link](./intermediate/launch-countdown-timer)  
 View site [link](https://marmelad04ka.github.io/frontendmentor-challenges/intermediate/launch-countdown-timer/)  
 </details>
+--------------------------------------------------
+<details>
+<summary>Weather app</summary>
+
+Html, Css, Js.  
+View challenges [link](https://www.frontendmentor.io/challenges/weather-app-K1FhddVm49)  
+View code [link](./intermediate/weather-app)  
+View site [link](https://marmelad04ka.github.io/frontendmentor-challenges/intermediate/weather-app/)  
+</details>
 </details>
