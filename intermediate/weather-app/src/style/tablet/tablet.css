@@ -1,0 +1,7 @@
+@media (min-width: 768px) {
+    .search-place-input img {
+        position: absolute;
+        top: 30%;
+        left: clamp(1rem, 0.67rem + 0.52vw, 1.5rem);
+    }
+}

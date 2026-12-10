@@ -1,0 +1,607 @@
+body {
+    font-family: var(--main-font);
+    padding-top: var(--padding-block-body);
+    padding-inline: var(--padding-inline-body);
+    background-color: var(--color--bg-body);
+    min-height: 100dvh
+}
+
+header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-right {
+    display: flex;
+    flex-direction: row;
+    gap: var(--gap-header-right);
+}
+
+.favorites-container {
+    position: relative;
+    background-color: var(--color-bg-favorites-btn);
+    height: var(--size-favorites-btn);
+    width: var(--size-favorites-btn);
+    border-radius: var(--radius-favorites-btn);
+}
+
+.favorites-button {
+    width: 100%;
+    height: 100%;
+    color: var(--color-favroites-btn);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-favorites-btn);
+    &:focus-visible {
+        outline-color: var(--color-focus-visible-standart-btn);
+        outline-style: solid;   
+        outline-width: var(--size-outline-width-fv-standart);
+        outline-offset: var(--size-outline-offset-fv-standart);
+        border-radius: var(--radius-fv-standart);
+    }
+    &:hover {
+        cursor: pointer;
+        background-color: var(--color-bg-hover-standart-btn);
+        border-radius: var(--radius-favorites-btn);
+    }
+}
+
+.setting-container {
+    background-color: var(--color-bg-setting);
+    padding-inline: var(--padding-inline-setting);
+    padding-block: var(--padding-block-setting);
+    border-radius: var(--radius-setting);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+}
+
+.setting-button {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-setting-btn);
+    color: var(--color-setting-btn);
+    font-weight: 300;
+    &:focus-visible {
+        outline-color: var(--color-focus-visible-standart-btn);
+        outline-style: solid;   
+        outline-width: var(--size-outline-width-fv-standart);
+        outline-offset: var(--size-outline-offset-fv-standart);
+        border-radius: var(--radius-fv-standart);
+    }
+    &:hover {
+        cursor: pointer;
+        background-color: var(--color-bg-hover-standart-btn);
+        border-radius: var(--radius-setting);
+    }
+}
+
+header svg {
+    height: var(--size-header-svg);
+    width: auto;
+    display: block;
+}
+
+.logo-text {
+    fill: var(--color-logo-text) !important;
+}
+
+.gear-img {
+    height: var(--size-gear-img);
+    fill: var(--color-svg) !important;
+}
+
+
+.dropdown-img {
+    height: var(--size-dropdown-img);
+    transition: transform 0.3s ease;
+    fill: var(--color-svg) !important;
+}
+
+.favorites-list-container {
+    border: 0;
+    max-width: none;
+    max-height: none;
+    background: transparent;
+}
+
+.favorites-list-container.favorites-sheet[open] {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+}
+
+.favorites-list-content {
+    background-color: var(--color-bg-dialog);
+    color: var(--color-favorites-list);
+    height: fit-content;
+    max-height: var(--size-favorites-list);
+    border-top-left-radius: var(--radius-border-top-left);
+    border-top-right-radius: var(--radius-border-top-right);
+    padding-block: var(--padding-block-favorites-list);
+    padding-inline: var(--padding-inline-favorites-list);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-favroites-list);
+}
+
+.favorites-list-container::backdrop {
+    background: var(--color-bg-favorites-list-backdrop);
+}
+
+html:has(dialog[open]),
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+.empty-favorites-list {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-inline: var(--padding-inline-empty-favorites-list);
+    padding-block: var(--padding-block-empty-favorites-list);
+}
+
+.not-found-favorites-list {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-empty-text);
+    text-align: center;
+}
+
+.empty-text {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-size: var(--fs-empty-text);
+    text-align: center;
+}
+
+.favorites-list-full {
+    position: relative;
+    background-color: var(--color-bg-dialog);
+    color: var(--color-favorites-list-full);
+    height: var(--size-favorites-list-full);
+    max-height: var(--size-height-favorites-list-full);
+
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--paddng-top-favorites-list-full);
+
+    gap: var(--gap-favorites-list-full);
+    overflow-y: auto;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dialog-header h2,
+.dialog-header p {
+    font-size: var(--fs-dialog-header-text);
+    color: var(--color-header-dialog);
+}
+
+.close-dialog {
+    color: var(--color-close-dialog);
+    background-color: var(--color-bg-close-dialog);
+    border-radius: 50%;
+    height: var(--size-close-dialog);
+    width: var(--size-close-dialog);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+        cursor: pointer;
+        background-color: var(--color-bg-hover-close-btn);
+    }
+
+    &:focus-visible {
+        outline-color: var(--color-focus-visible-standart-btn);
+        outline-style: solid;   
+        outline-width: var(--size-outline-width-fv-standart);
+        outline-offset: var(--size-outline-offset-fv-standart);
+    }
+}
+
+.close-dialog svg{
+    height: var(--size-close-dialog-svg);
+    width: var(--size-close-dialog-svg);
+}
+
+.close-img-btn {
+    fill: var(--color-img-close-btn) !important;
+}
+
+.input-container {
+    position: relative;
+}
+
+.input-container svg {
+    position: absolute;
+    height: var(--size-input-container-img);
+    width: var(--size-input-container-img);
+    top: 25%;
+    left: var(--left-input-container-img);
+}
+
+.input-container svg path {
+    fill: var(--color-svg) !important;
+}
+
+.input-container input {
+    width: 100%;
+    height: var(--size-input-container);
+    background-color: var(--color-bg-input-container);
+    font-size: var(--fs-input-container);
+    padding-block: var(--padding-block-input-container);
+    padding-right: var(--padding-right-input-container);
+    padding-left: var(--padding-left-input-container);
+    border-radius: var(--radius-input-container);
+
+    color: var(--color-input-container);
+}
+
+body.using-keyboard .input-container input:focus {
+    outline-color: var(--color-focus-visible-standart-btn);
+    outline-style: solid;
+    outline-width: var(--size-outline-width-fv-standart);
+    outline-offset: var(--size-outline-offset-fv-special);
+}
+
+.favorites-list-element {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-favorites-list-element);
+    overflow-y: auto;
+    padding-top: var(--padding-top-favorites-list-element);
+}
+
+.place-favorite-btn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-list-element);
+    padding-block: var(--padding-block-list-element);
+    width: 100%;
+
+    &:focus-visible {
+        outline-color: var(--color-focus-visible-standart-btn);
+        outline-style: solid;   
+        outline-width: var(--size-outline-width-fv-standart);
+        outline-offset: var(--size-outline-offset-fv-special);
+        border-radius: var(--radius-fv-standart);
+    }
+}
+
+.list-element:not(:last-child) {
+    border-bottom: var(--border-bottom-list-element) solid var(--color-border-bottom-lst-element);
+}
+
+.favorites-element-name {
+    color: var(--color-favorites-name);
+    text-align: left;
+    font-size: var(--fs-favorites-element-name);
+    width: 100%;
+    padding-right: var(--padding-right-favorites-element-name);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.delete-favorites-btn {
+    background-color: var(--color-bg-delete-favorites-btn);
+    height: var(--size-delete-favorites-btn);
+    width: var(--size-delete-favorites-btn);
+    font-size: var(--fs-delete-favorites-btn);
+    border-radius: var(--radius-delete-davorites-btn);
+    color: var(--color-delete-favorites-btn);
+
+    &:focus-visible {
+        outline-color: var(--color-focus-visible-standart-btn);
+        outline-style: solid;   
+        outline-width: var(--size-outline-width-fv-standart);
+        outline-offset: var(--size-outline-offset-fv-special);
+    }
+}
+
+.setting-list-container {
+    border: 0;
+    max-width: none;
+    max-height: none;
+
+    background: transparent;
+}
+
+.setting-list-container.setting-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+}
+
+.setting-main-screen {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-setting-main-screen);
+    padding-bottom: var(--padding-bottom-setting-main-screen);
+}
+
+.setting-list-container::backdrop {
+    background: var(--color-bg-favorites-list-backdrop);
+}
+
+.setting-top-container {
+    background-color: var(--color-bg-dialog);
+    border-radius: var(--radius-setting-top-container);
+    padding: var(--padding-setting-top-container);
+    padding-block: var(--padding-setting-top-container);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-setting-top-container);
+}
+
+.setting-top-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-setting-top-list);
+}
+
+.setting-top-list button {
+    color: var(--color-setting-top-list-btn);
+    font-size: var(--fs-setting-top-list);
+    width: 100%;
+    display: flex;
+    align-items: left;
+
+    &:focus-visible {
+        outline-color: var(--color-focus-visible-standart-btn);
+        outline-style: solid;   
+        outline-width: var(--size-outline-width-fv-standart);
+        outline-offset: var(--size-outline-offset-fv-standart);
+        border-radius: var(--radius-fv-standart);
+    }
+}
+
+.setting-bottom-container {
+    background-color: var(--color-bg-dialog);
+    border-radius: var(--radius-seting-bottom-container);
+    padding: var(--padding-setting-bottom-container);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-setting-bottom-container);
+}
+
+.setting-bottom-container p {
+    font-size: var(--fs-setting-bottom-container);
+    color: var(--color-setting-bottom-container);
+}
+
+.theme-button-container {
+    display: flex;
+}
+
+.theme-button-container button {
+    flex: 1;
+    background-color: var(--color-bg-theme-btn-container);
+    color: var(--color-theme-btn-container);
+    padding-block: var(--padding-block-theme-btn-container);
+    font-size: var(--fs-theme-btn);
+    &:focus-visible {
+        outline-color: var(--color-focus-visible-standart-btn);
+        outline-style: solid;   
+        outline-width: var(--size-outline-width-fv-standart);
+        outline-offset: var(--size-outline-offset-fv-special);
+        border-radius: var(--radius-fv-standart);
+    }
+}
+
+.light-theme-btn {
+    border-top-left-radius: var(--radius-border-top-theme-btn-switcher);
+    border-bottom-left-radius: var(--radius-border-top-theme-btn-switcher);
+    border-right: var(--border-left-theme-btn) solid var(--color-border-right-theme-left-btn);
+}
+
+.dark-theme-btn {
+    border-top-right-radius: var(--radius-border-top-theme-btn-switcher);
+    border-bottom-right-radius: var(--radius-border-top-theme-btn-switcher);
+}
+
+.theme-button-container button.active-theme-btn {
+    background-color: var(--color-bg-active-theme-btn);
+}
+
+.setting-second-screen {
+    background-color: var(--color-bg-dialog);
+    padding: var(--padding-second-screen);
+    border-top-left-radius: var(--border-top-second-screen);
+    border-top-right-radius: var(--border-top-second-screen);
+    overflow-y: auto;
+    height: fit-content;
+    max-height: var(--size-setting-second-screen);
+    display: flex;
+    flex-direction: column;
+}
+
+.setting-second-menu-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--padding-bottom-setting-second-menu-header);
+}
+
+.back-btn {
+    color: var(--color-back-btn);
+    font-size: var(--fs-back-btn);
+
+    &:focus-visible {
+        outline-color: var(--color-focus-visible-standart-btn);
+        outline-style: solid;   
+        outline-width: var(--size-outline-width-fv-standart);
+        outline-offset: var(--size-outline-offset-fv-standart);
+        border-radius: var(--radius-fv-standart);
+    }
+
+    &:hover {
+        cursor: pointer;
+        background-color: var(--color-bg-hover-theme-btn);
+        border-radius: var(--radius-hover-back-btn);
+    }
+}
+
+.setting-second-menu-header h3 {
+    color: var(--color-setting-second-menu-header);
+    font-size: var(--fs-setting-second-menu-header);
+}
+
+.switch-to-imperial {
+    color: var(--color-switch-to-imperial-btn);
+    font-size: var(--fs-switch-to-imperial-btn);
+    padding-left: var(--padding-left-switch-to-imperial-btn);
+    padding-block: var(--padding-block-switch-to-imperial-btn);
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border-radius: var(--radius-switch-to-imperial-btn);
+
+    &:focus-visible {
+        outline-color: var(--color-focus-visible-standart-btn);
+        outline-style: solid;   
+        outline-width: var(--size-outline-width-fv-standart);
+        outline-offset: var(--size-outline-offset-fv-standart);
+        border-radius: var(--radius-fv-standart);
+    }
+}
+
+.setting-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-setting-block);
+}
+
+.setting-block:not(:first-child) {
+    padding-top: var(--padding-top-setting-block);
+}
+
+.setting-block:not(:last-child) {
+    padding-bottom: var(--padding-bottom-setting-block);
+}
+
+.setting-block:not(:last-child) {
+    border-bottom: var(--border-bottom-setting-block) solid var(--color-border-bottom-setting-block);
+}
+
+.setting-block p {
+    color: var(--color-setting-block-header);
+    font-size: var(--fs-setting-block-header);
+    padding-left: var(--padding-left-setting-block-header);
+}
+
+.setting-block ul {
+    display: flex;
+    flex-direction: column;
+}
+
+.setting-block button,
+.setting-item {
+    padding-inline: var(--padding-inline-setting-second-item);
+    color: var(--color-setting-second-item);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-size: var(--fs-setting-second-item);
+    padding-block: var(--padding-block-setting-second-item);
+    border-radius: var(--radius-setting-second-item);
+
+    &:focus-visible {
+        outline-color: var(--color-focus-visible-standart-btn);
+        outline-style: solid;   
+        outline-width: var(--size-outline-width-fv-standart);
+        outline-offset: var(--size-outline-offset-fv-special);
+        border-radius: var(--radius-fv-standart);
+    }
+}
+
+.setting-item svg {
+    height: var(--size-setting-item-svg);
+}
+
+.checkmark {
+    fill: var(--color-checkmark);
+}
+
+.active-setting-item {
+    background-color: var(--color-bg-active-setting-item);
+}
+
+.setting-language-screen ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-setting-lang-screen-ul);
+    padding-top: var(--padding-top-setting-lang-screen-ul);
+}
+
+.find-me-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: var(--color-bg-favorites-btn);
+    height: var(--size-favorites-btn);
+    width: var(--size-favorites-btn);
+    border-radius: var(--radius-favorites-btn);
+    &:focus-visible {
+        outline-color: var(--color-focus-visible-standart-btn);
+        outline-style: solid;   
+        outline-width: var(--size-outline-width-fv-standart);
+        outline-offset: var(--size-outline-offset-fv-standart);
+    }
+    &:hover {
+        cursor: pointer;
+        background-color: var(--color-bg-hover-standart-btn);
+    }
+}
+
+.find-me-button svg {
+    height: var(--size-find-me-btn);
+    color: var(--color-find-me-btn);
+    
+}
+
+.skeleton-setting-btn {
+    width: var(--size-skeleton-setting-btn);
+    background-color: var(--color-bg-setting);
+    border-radius: var(--radius-setting);
+}
+
+.not-found-text {
+    font-size: var(--fs-not-found-text);
+}
