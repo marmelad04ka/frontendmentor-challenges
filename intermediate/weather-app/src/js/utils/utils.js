@@ -143,7 +143,7 @@ export function getBrowserLang() {
 }
 
 export async function getCityData() {
-  const response = await fetch("/data/cities-lite.json");
+  const response = await fetch("data/cities-lite.json");
   const db = await response.json();
 
   return db;
