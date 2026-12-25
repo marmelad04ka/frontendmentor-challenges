@@ -1,0 +1,97 @@
+.todo-item {
+  display: grid;
+  grid-template-columns: 0.2fr 4fr 0.2fr;
+  padding: var(--padding-item);
+  border-bottom: var(--size-border) solid var(--color-side-text);
+}
+
+.todo-item-left,
+.todo-item-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: left;
+}
+
+.todo-item-center {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: left;
+}
+
+.todo-item-left {
+  justify-content: left;
+}
+
+.todo-item-right {
+  justify-content: right;
+}
+
+.checkbox-visual {
+  height: var(--size-circle-btn);
+  width: var(--size-circle-btn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-logo);
+  cursor: pointer;
+
+  border: var(--size-border) solid transparent;
+  background:
+    linear-gradient(var(--color-main), var(--color-main)) padding-box,
+    var(--color-border) border-box;
+  &:hover {
+    background:
+      linear-gradient(var(--color-main), var(--color-main)) padding-box,
+      linear-gradient(
+          135deg,
+          var(--color-gradient-start),
+          var(--color-gradient-end)
+        )
+        border-box;
+  }
+}
+
+.visually-hidden:focus-visible + .checkbox-visual {
+  outline-color: var(--color-outline);
+  outline-style: solid;
+  outline-width: var(--size-outline-width-default);
+  outline-offset: var(--size-outline-offset-default);
+}
+
+input:checked + .checkbox-visual {
+  background: linear-gradient(
+    135deg,
+    var(--color-gradient-start),
+    var(--color-gradient-end)
+  );
+
+  border-color: transparent;
+}
+
+.checkbox-visual svg {
+  height: var(--size-check);
+}
+
+.checkbox-visual path {
+  fill: transparent !important;
+}
+
+.done-task {
+  text-decoration: line-through;
+  color: var(--color-side-text) !important;
+}
+
+.todo-text {
+  padding-inline: var(--padding-inline-item-text);
+  color: var(--color-info-text);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: left;
+  cursor: pointer;
+  &:hover {
+    color: var(--color-hover-info-text);
+  }
+}

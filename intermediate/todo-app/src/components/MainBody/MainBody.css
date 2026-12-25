@@ -1,0 +1,100 @@
+main {
+  @media (min-width: 768px) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.main__tasks_list {
+  margin-inline: var(--margin-inline-main);
+  background-color: var(--color-main);
+  border-radius: var(--radius-main);
+  transform: translateY(-5%);
+  @media (min-width: 768px) {
+    width: clamp(25rem, 12.14rem + 26.79vw, 55rem);
+    transform: translateY(-10%);
+    margin: 0;
+  }
+}
+
+.main__tasks_list_empty_state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.empty_state {
+  color: var(--color-info-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: var(--min-height-empty-state);
+  width: 100%;
+  padding-inline: var(--padding-inline-empty-state);
+}
+
+.tasks-list-bottom {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--padding-inline-list-bottom);
+  padding-block: var(--padding-block-list-bottom);
+  color: var(--color-side-text);
+  width: 100%;
+}
+
+.task-list-bottom-left {
+  font-size: var(--fs-side-text);
+}
+
+.task-list-bottom-center {
+  display: none;
+}
+
+.main__sorted-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-control-block);
+  margin: var(--margin-control-block);
+  background-color: var(--color-main);
+  border-radius: var(--radius-main);
+  padding: var(--padding-control-block);
+}
+
+@media (min-width: 768px) {
+  .task-list-bottom-center {
+    display: flex;
+    flex-direction: row;
+    gap: var(--gap-desktop-control-block);
+  }
+
+  .main__sorted-list {
+    display: none;
+  }
+}
+
+.main__list {
+  max-height: var(--max-height-main-list);
+  overflow-y: auto;
+  contain: content;
+  @media (min-width: 768px) {
+    max-height: clamp(18rem, 10.71rem + 15.18vw, 35rem);
+  }
+}
+
+.main__list::-webkit-scrollbar {
+  width: var(--size-scrollbar);
+}
+
+.main__list::-webkit-scrollbar-thumb {
+  cursor: pointer;
+  background: var(--color-main);
+  border: var(--size-border) solid var(--color-side-text);
+}

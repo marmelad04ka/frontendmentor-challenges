@@ -1,0 +1,107 @@
+.btn-theme-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-switch-btn);
+  &:focus-visible {
+    outline-color: var(--color-outline);
+    outline-style: solid;
+    outline-width: var(--size-outline-width-default);
+    outline-offset: var(--size-outline-offset-default);
+    border-radius: var(--radius-outline);
+  }
+}
+
+.btn-theme-switcher svg {
+  height: var(--size-theme-switcher);
+}
+
+.btn-created-task {
+  position: absolute;
+  height: var(--size-circle-btn);
+  width: var(--size-circle-btn);
+  background-color: var(--color-main);
+  border: var(--size-border) solid var(--color-border);
+  border-radius: 50%;
+  left: var(--left-created-task);
+  top: 50%;
+  transform: translateY(-50%);
+  &:focus-visible {
+    outline-color: var(--color-outline);
+    outline-style: solid;
+    outline-width: var(--size-outline-width-default);
+    outline-offset: var(--size-outline-offset-default);
+    border-radius: var(--radius-outline);
+  }
+}
+
+.btn-delete-task {
+  color: var(--color-side-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+
+  &:focus-visible {
+    outline-color: var(--color-outline);
+    outline-style: solid;
+    outline-width: var(--size-outline-width-default);
+    outline-offset: var(--size-outline-offset-big);
+    border-radius: var(--radius-outline);
+  }
+}
+
+.btn-delete-task svg {
+  height: var(--size-delete-task);
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-delete-task {
+    opacity: 0;
+  }
+
+  .todo-item:hover .btn-delete-task,
+  .btn-delete-task:focus-visible {
+    opacity: 1;
+  }
+}
+
+.btn-clear-completed {
+  color: var(--color-side-text);
+  margin-left: auto;
+  font-size: var(--fs-side-text);
+  @media (min-width: 768px) {
+    &:hover {
+      color: var(--color-info-text);
+    }
+  }
+  &:focus-visible {
+    outline-color: var(--color-outline);
+    outline-style: solid;
+    outline-width: var(--size-outline-width-default);
+    outline-offset: var(--size-outline-offset-default);
+  }
+}
+
+.btn-sorted {
+  color: var(--color-side-text);
+  font-size: var(--fs-side-btn);
+  font-weight: 700;
+  &:hover:not(.active) {
+    color: var(--color-info-text);
+  }
+  &:focus-visible {
+    outline-color: var(--color-outline);
+    outline-style: solid;
+    outline-width: var(--size-outline-width-default);
+    outline-offset: var(--size-outline-offset-default);
+  }
+}
+
+.active {
+  color: var(--color-active);
+}

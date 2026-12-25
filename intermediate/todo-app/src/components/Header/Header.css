@@ -1,0 +1,59 @@
+header {
+  min-height: var(--min-height-header);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  @media (min-width: 768px) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: clamp(12rem, 8.57rem + 7.14vw, 20rem);
+  }
+}
+
+.theme-dark header {
+  background-image: url("./../../images/bg-mobile-dark.jpg");
+  @media (min-width: 768px) {
+    background-image: url("./../../images/bg-desktop-dark.jpg");
+  }
+}
+
+.theme-light header {
+  background-image: url("./../../images/bg-mobile-light.jpg");
+  @media (min-width: 768px) {
+    background-image: url("./../../images/bg-desktop-light.jpg");
+  }
+}
+
+.header {
+  padding-inline: var(--padding-inline-header-block);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-header-block);
+  @media (min-width: 768px) {
+    min-width: clamp(25rem, 12.14rem + 26.79vw, 55rem);
+    padding-inline: 0;
+  }
+}
+
+.header__top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.header__top h1 {
+  color: var(--color-logo);
+  letter-spacing: var(--letter-spacing-logo);
+  font-weight: 700;
+  font-size: var(--fs-logo);
+}
+
+.header__bottom {
+  width: 100%;
+}

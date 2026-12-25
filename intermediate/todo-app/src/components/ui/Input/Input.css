@@ -1,0 +1,18 @@
+.input-wrapper {
+  position: relative;
+  display: block;
+}
+
+.input-create-task {
+  width: 100%;
+  height: var(--size-main-input);
+  padding-left: var(--padding-left-main-input);
+  padding-right: var(--padding-right-main-input);
+  border-radius: var(--radius-main);
+  background-color: var(--color-main);
+  &::placeholder {
+    color: var(--color-input);
+  }
+  color: var(--color-info-text);
+  font-size: var(--fs-input);
+}
