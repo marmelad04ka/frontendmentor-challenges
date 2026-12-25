@@ -166,4 +166,13 @@ View challenges [link](https://www.frontendmentor.io/challenges/weather-app-K1Fh
 View code [link](./intermediate/weather-app)  
 View site [link](https://marmelad04ka.github.io/frontendmentor-challenges/intermediate/weather-app/)  
 </details>
+--------------------------------------------------
+<details>
+<summary>Todo app</summary>
+
+React  
+View challenges [link](https://www.frontendmentor.io/challenges/todo-app-Su1_KokOW)  
+View code [link](./intermediate/todo-app)  
+View site [link](https://todo-app-nu-amber.vercel.app/)  
+</details>
 </details>
